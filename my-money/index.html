@@ -53,6 +53,10 @@
         html {
             scroll-padding-top: 5.5rem;
             scroll-padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+            /* Clip sideways overflow so a pinch can return to the fitted 1x width.
+               overflow:clip does not create a scrollport, so it does not swallow pinch-zoom. */
+            overflow-x: clip;
+            max-width: 100%;
         }
         body {
             font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif;
@@ -60,6 +64,29 @@
             color: #0F172A;
             -webkit-tap-highlight-color: transparent;
             overflow-wrap: break-word;
+            max-width: 100%;
+            overflow-x: clip;
+        }
+        .app-shell,
+        .app-shell > * {
+            min-width: 0;
+            max-width: 100%;
+        }
+        input, select, textarea {
+            max-width: 100%;
+        }
+        /* iOS Safari and home-screen WebKit zoom the page when a field is under 16px,
+           and that zoom often stays after the keyboard closes. */
+        @media (max-width: 1023px) {
+            input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="image"]),
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+            #current-month-picker {
+                min-width: 0;
+                width: 7.5rem;
+            }
         }
         img, video {
             max-inline-size: 100%;
@@ -262,7 +289,9 @@
         }
         .brand-strip-track {
             overscroll-behavior-x: contain;
-            touch-action: manipulation;
+            max-width: 100%;
+            /* Horizontal pan for the logo row; pinch-zoom still reaches the page. */
+            touch-action: pan-x pinch-zoom;
         }
         @media (prefers-reduced-motion: no-preference) {
             .brand-strip-track {
@@ -952,7 +981,7 @@
 
                         <!-- Desktop Data Table -->
                         <div class="hidden md:block">
-                            <div class="overflow-x-auto custom-scrollbar" tabindex="0" role="region" aria-label="ตารางประวัติรับ-จ่าย">
+                            <div class="overflow-x-auto max-w-full min-w-0 custom-scrollbar" tabindex="0" role="region" aria-label="ตารางประวัติรับ-จ่าย">
                                 <table class="w-full text-left border-collapse">
                                     <caption class="visually-hidden">ตารางประวัติรายรับและรายจ่ายทั่วไปประจำเดือน</caption>
                                     <thead>
